@@ -12,7 +12,7 @@ my-api/
 │   ├── app.php              name, environment, debug, log level
 │   ├── server.php           host, port, workers
 │   ├── http.php             body size limit, request timeout
-│   ├── database.php         MySQL/MariaDB connection and pool
+│   ├── database.php         Database connection and pool (SQLite by default)
 │   ├── redis.php            Redis connection and pool
 │   ├── cache.php            cache prefix and default TTL
 │   ├── http_client.php      outbound HTTP defaults

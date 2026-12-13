@@ -15,7 +15,7 @@ an `InvalidConfigurationException` naming the setting, for example `server.port`
 | `app` | name, environment, debug, log level | below |
 | `server` | listen address, workers, process settings | [Runtime](../operations/runtime.md) |
 | `http` | body size limit, request timeout, request id header | [Requests and responses](../basics/requests-responses.md) |
-| `database` | MySQL/MariaDB connection and pool | [Database](../database/getting-started.md) |
+| `database` | Database connection and pool (SQLite by default) | [Database](../database/getting-started.md) |
 | `redis`, `cache` | Redis connection, cache defaults | [Redis and cache](../async/redis-cache.md) |
 | `http_client` | outbound HTTP defaults | [HTTP client](../async/http-client.md) |
 | `queue` | queue name, worker concurrency, job classes | [Queues](../async/queues.md) |

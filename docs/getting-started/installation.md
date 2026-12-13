@@ -15,10 +15,10 @@ not install them.
 | PHP (NTS) | 8.3 or later |
 | ext-openswoole | 26.2 or later, built with OpenSSL and HTTP/2 support |
 | ext-redis (phpredis) | 6.3 or later |
-| ext-pdo_mysql | mysqlnd build (the default) |
+| ext-pdo_sqlite | SQLite 3.35+ for the default database |
 | ext-json, ext-mbstring, ext-pdo | bundled with PHP |
 | Composer | 2.x |
-| MariaDB or MySQL, Redis | for the database, cache and queue features |
+| Redis | for Redis-backed cache and queues |
 
 Linux is the supported production platform. Check your PHP:
 
@@ -26,7 +26,7 @@ Linux is the supported production platform. Check your PHP:
 php -v
 php --ri openswoole | head -5
 php --ri redis | head -3
-php -m | grep -i pdo_mysql
+php -m | grep -i pdo_sqlite
 ```
 
 Composer refuses to install Omnitrix when a required extension is missing, and the installer
@@ -73,8 +73,8 @@ key (`APP_KEY`, used by sessions, encrypted cookies and `Crypt`; regenerate it w
 
 ```bash
 cd my-api
-# edit .env: database and Redis credentials
-php omnitrix migrate          # offers to create the database if it does not exist yet
+# configure Redis if needed; SQLite does not use database credentials
+php omnitrix migrate          # creates database/database.sqlite and runs migrations
 php omnitrix serve
 ```
 

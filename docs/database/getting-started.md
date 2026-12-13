@@ -4,6 +4,23 @@ sidebar_position: 1
 
 # Database: getting started
 
+New projects use SQLite (`ext-pdo_sqlite`, SQLite 3.35 or newer). `php omnitrix migrate` creates
+`database/database.sqlite` in the project. Keep the file and its directory writable by the
+server and CLI, outside the web root and version control. To use another file, set
+`DB_DRIVER=sqlite` and `DB_DATABASE` to an absolute path or a path relative to the project.
+
+SQLite permits one writer at a time. PDO SQLite is synchronous: long queries and lock waits
+block that worker. Keep transactions short; use a server database for write-heavy applications.
+Foreign keys are enabled on every connection. `connect_timeout` bounds lock waits, not query
+execution time. `:memory:` is private to one connection/worker; use a file for multi-worker
+apps or data that must survive a CLI command. SQLite does not support `lockForUpdate()`,
+server-side statement timeouts, or Omnitrix's database row/query cache. Define foreign keys
+when creating tables; changing those constraints later requires rebuilding the table.
+
+To keep a server database, set `DB_DRIVER=mysql`, `mariadb`, or `pgsql` explicitly. Existing
+explicit configurations continue to use the same database. Driverless configurations with a
+database name or server settings must specify the driver; Omnitrix does not convert data.
+
 Omnitrix talks to MySQL and MariaDB through PDO (mysqlnd) under OpenSwoole's runtime hooks:
 every query suspends only the request that waits for it. Each worker process keeps a bounded
 pool of connections, and a connection is used by exactly one coroutine at a time.
@@ -21,7 +38,7 @@ Schema changes are made with [migrations](migrations.md); test and demo data wit
 
 ## Configuration
 
-`config/database.php` (the project reads the values from `.env`). Every option:
+`config/database.php` reads the connection settings from `.env`. Example for MariaDB:
 
 ```php
 return [

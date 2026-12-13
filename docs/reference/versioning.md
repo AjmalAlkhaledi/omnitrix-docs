@@ -51,6 +51,15 @@ release.
 
 ## Upgrading
 
+### Development branch: SQLite default
+
+New projects create `database/database.sqlite` on `php omnitrix migrate`. No existing data
+is converted. If your previous configuration relied on the implicit MySQL driver, set
+`driver` to `mysql` or `mariadb` (or `DB_DRIVER` in the template) **before upgrading**.
+An existing database name or server settings without a driver now fail validation rather
+than being treated as a new SQLite database. Explicit PostgreSQL, MariaDB and MySQL
+connections retain their driver. See [database configuration](../database/getting-started.md).
+
 ### 0.3 → 0.4
 
 Update the constraint to `"omnitrix/core": "^0.4"`. Nothing else is required; check these
